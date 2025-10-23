@@ -19,7 +19,7 @@ function _civicrm_api3_civi_outlook_createactivity_spec(&$spec) {
  * @return array API result descriptor
  * @see civicrm_api3_create_success
  * @see civicrm_api3_create_error
- * @throws API_Exception
+ * @throws CRM_Core_Exception
  */
 function civicrm_api3_civi_outlook_getdomain($params) {
   $customDomainParams = array(
@@ -58,7 +58,7 @@ function _civicrm_api3_civi_outlook_getvalidid_spec(&$spec) {
  * @return array API result descriptor
  * @see civicrm_api3_create_success
  * @see civicrm_api3_create_error
- * @throws API_Exception
+ * @throws CRM_Core_Exception
  */
 function civicrm_api3_civi_outlook_getvalidid($params) {
   $result = array();
@@ -84,7 +84,7 @@ function civicrm_api3_civi_outlook_getvalidid($params) {
         $result['values'][0]['isContactDeletedInCivi'] = true;
       }
     }
-    catch (CiviCRM_API3_Exception $e) {
+    catch (CRM_Core_Exception $e) {
       $error = $e->getMessage();
       CRM_Core_Error::debug_log_message($error);
     }
@@ -103,7 +103,7 @@ function civicrm_api3_civi_outlook_getvalidid($params) {
         $result['values'][0]['activity_id'] = $activity['id'];
       }
     }
-    catch (CiviCRM_API3_Exception $e) {
+    catch (CRM_Core_Exception $e) {
       $error = $e->getMessage();
       CRM_Core_Error::debug_log_message($error);
     }
@@ -127,7 +127,7 @@ function civicrm_api3_civi_outlook_getvalidid($params) {
         $result['values'][0]['isActivityRelatedToContact'] = $isActivityRelatedToContact;
       }
     }
-    catch (CiviCRM_API3_Exception $e) {
+    catch (CRM_Core_Exception $e) {
       $error = $e->getMessage();
       CRM_Core_Error::debug_log_message($error);
     }
@@ -142,7 +142,7 @@ function civicrm_api3_civi_outlook_getvalidid($params) {
  * @return array API result descriptor
  * @see civicrm_api3_create_success
  * @see civicrm_api3_create_error
- * @throws API_Exception
+ * @throws CRM_Core_Exception
  */
 function civicrm_api3_civi_outlook_createactivity($params) {
   $activityOptions = CRM_Core_PseudoConstant::activityType(TRUE, TRUE, FALSE, 'label', TRUE);
@@ -448,13 +448,13 @@ function civicrm_api3_civi_outlook_processattachments($params) {
               }
             }
           }
-          catch (CiviCRM_API3_Exception $e) {
+          catch (CRM_Core_Exception $e) {
             $error = $e->getMessage();
             CRM_Core_Error::debug_log_message($error);
           }
         }
       }
-      catch (CiviCRM_API3_Exception $e) {
+      catch (CRM_Core_Exception $e) {
         $error = $e->getMessage();
         CRM_Core_Error::debug_log_message($error);
       }
@@ -768,7 +768,7 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
             }
           }
         }
-        catch (CiviCRM_API3_Exception $e) {
+        catch (CRM_Core_Exception $e) {
           $error = $e->getMessage();
           CRM_Core_Error::debug_log_message($error);
         }
@@ -792,7 +792,7 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
             }
           }
         }
-        catch (CiviCRM_API3_Exception $e) {
+        catch (CRM_Core_Exception $e) {
           $error = $e->getMessage();
           CRM_Core_Error::debug_log_message($error);
         }
@@ -829,7 +829,7 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
             }
           }
         }
-        catch (CiviCRM_API3_Exception $e) {
+        catch (CRM_Core_Exception $e) {
           $error = $e->getMessage();
           CRM_Core_Error::debug_log_message($error);
         }
@@ -879,7 +879,7 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
             }
           }
         }
-        catch (CiviCRM_API3_Exception $e) {
+        catch (CRM_Core_Exception $e) {
           $error = $e->getMessage();
           CRM_Core_Error::debug_log_message($error);
         }
