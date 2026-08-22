@@ -258,9 +258,7 @@ function civicrm_api3_civi_outlook_createactivity($params) {
         $customActivityParams['api_key'] = $params['api_key'];
       }
       //
-      $activityTypeDefaultSetting = CRM_Core_BAO_Setting::getItem(CRM_Outlookapi_Form_Setting::OUTLOOK_SETTING_GROUP,
-      'activity_type', NULL, FALSE
-      );
+      $activityTypeDefaultSetting = Civi::settings()->get('activity_type') ?: FALSE;
       if (CRM_Utils_Array::value('activity_type', $params)) {
         $activity_type_id = array_search($params['activity_type'], $activityOptions);
         if (empty($activity_type_id)) {
@@ -637,9 +635,7 @@ function civicrm_api3_civi_outlook_getactivitytype($params) {
 function civicrm_api3_civi_outlook_getdefaultactivitytype($params) {
   $activityOptions = CRM_Core_PseudoConstant::activityType(TRUE, TRUE, FALSE, 'label', TRUE);
   $result = array();
-  $activityType = CRM_Core_BAO_Setting::getItem(CRM_Outlookapi_Form_Setting::OUTLOOK_SETTING_GROUP,
-      'activity_type', NULL, FALSE
-    );
+  $activityType = Civi::settings()->get('activity_type') ?: FALSE;
 
   if($activityType) {
     $result[$activityType] = $activityOptions[$activityType];
