@@ -29,9 +29,7 @@ class CRM_Outlookapi_Form_Setting extends CRM_Core_Form {
 
   public function setDefaultValues() {
     $defaults = $details = array();
-    $activity_type = CRM_Core_BAO_Setting::getItem(self::OUTLOOK_SETTING_GROUP,
-      'activity_type', NULL, FALSE
-    );
+    $activity_type = Civi::settings()->get('activity_type') ?: FALSE;
     $defaults['activity_type'] = $activity_type;
     return $defaults;
   }
