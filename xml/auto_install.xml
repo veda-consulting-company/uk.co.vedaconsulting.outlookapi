@@ -61,7 +61,8 @@
       <name>Ignore_file_extensions</name>
       <label>Ignore file extensions</label>
       <data_type>String</data_type>
-      <html_type>AdvMulti-Select</html_type>
+      <html_type>Select</html_type>
+      <serialize>1</serialize>
       <is_required>0</is_required>
       <is_searchable>1</is_searchable>
       <is_search_range>0</is_search_range>
