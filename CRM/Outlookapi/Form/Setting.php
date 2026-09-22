@@ -12,15 +12,15 @@ class CRM_Outlookapi_Form_Setting extends CRM_Core_Form {
   public function buildQuickForm() {
     // Get all activity types
     $activityTypes = CRM_Core_PseudoConstant::activityType(FALSE);
-    $this->addElement('select', 'activity_type', ts('Activity Type'), array('3' => ts('Email')) + $activityTypes);
+    $this->addElement('select', 'activity_type', ts('Activity Type'), ['3' => ts('Email')] + $activityTypes);
 
     // Create the Submit Button.
-    $buttons = array(
-      array(
+    $buttons = [
+      [
         'type' => 'submit',
         'name' => ts('Save'),
-      ),
-    );
+      ],
+    ];
 
     // Add the Buttons.
     $this->addButtons($buttons);
@@ -28,7 +28,7 @@ class CRM_Outlookapi_Form_Setting extends CRM_Core_Form {
   }
 
   public function setDefaultValues() {
-    $defaults = $details = array();
+    $defaults = $details = [];
     $activity_type = CRM_Core_BAO_Setting::getItem(self::OUTLOOK_SETTING_GROUP,
       'activity_type', NULL, FALSE
     );

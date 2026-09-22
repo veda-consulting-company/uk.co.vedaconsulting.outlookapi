@@ -121,22 +121,22 @@ function outlookapi_civicrm_alterAPIPermissions($entity, $action, &$params, &$pe
   $permissions['activity']['create'] = ['access CiviCRM', 'access AJAX API', 'add contacts', 'view all contacts', 'view all activities', 'access uploaded files'];
 
   //Custom APIs
-  $permissions['civi_outlook']['getdomain'] = array('access CiviCRM','access AJAX API');
-  $permissions['civi_outlook']['createactivity'] = array('access CiviCRM', 'access AJAX API', 'access uploaded files');
-  $permissions['civi_outlook']['insertauditlog'] = array('access CiviCRM', 'access AJAX API');
-  $permissions['civi_outlook']['getlables'] = array('access CiviCRM', 'access AJAX API');
-  $permissions['civi_outlook']['userdefault'] = array('access CiviCRM', 'access AJAX API');
-  $permissions['civi_outlook']['getuserdefaults'] = array('access CiviCRM', 'access AJAX API');
-  $permissions['civi_outlook']['setting'] = array('access CiviCRM', 'access AJAX API');
-  $permissions['civi_outlook']['processattachments'] = array('access CiviCRM', 'access AJAX API', 'access uploaded files');
-  $permissions['civi_outlook']['getactivitytype'] = array('access CiviCRM', 'access AJAX API', 'access uploaded files');
-  $permissions['civi_outlook']['getcaseactivitytype'] = array('access CiviCRM', 'access AJAX API', 'access my cases and activities');
-  $permissions['civi_outlook']['createnewcase'] = array('access CiviCRM', 'access AJAX API', 'add cases', 'access my cases and activities');
-  $permissions['civi_outlook']['getcivicasestatus'] = array('access CiviCRM', 'access AJAX API', 'access my cases and activities');
-  $permissions['civi_outlook']['getcivicasetypes'] = array('access CiviCRM', 'access AJAX API', 'access my cases and activities');
-  $permissions['civi_outlook']['getcivicases'] = array('access CiviCRM', 'access AJAX API', 'access my cases and activities');
-  $permissions['civi_outlook']['getgroupcontacts'] = array( 'access CiviCRM');
-  $permissions['civi_outlook']['getvalidid'] = array( 'view my contact');
+  $permissions['civi_outlook']['getdomain'] = ['access CiviCRM','access AJAX API'];
+  $permissions['civi_outlook']['createactivity'] = ['access CiviCRM', 'access AJAX API', 'access uploaded files'];
+  $permissions['civi_outlook']['insertauditlog'] = ['access CiviCRM', 'access AJAX API'];
+  $permissions['civi_outlook']['getlables'] = ['access CiviCRM', 'access AJAX API'];
+  $permissions['civi_outlook']['userdefault'] = ['access CiviCRM', 'access AJAX API'];
+  $permissions['civi_outlook']['getuserdefaults'] = ['access CiviCRM', 'access AJAX API'];
+  $permissions['civi_outlook']['setting'] = ['access CiviCRM', 'access AJAX API'];
+  $permissions['civi_outlook']['processattachments'] = ['access CiviCRM', 'access AJAX API', 'access uploaded files'];
+  $permissions['civi_outlook']['getactivitytype'] = ['access CiviCRM', 'access AJAX API', 'access uploaded files'];
+  $permissions['civi_outlook']['getcaseactivitytype'] = ['access CiviCRM', 'access AJAX API', 'access my cases and activities'];
+  $permissions['civi_outlook']['createnewcase'] = ['access CiviCRM', 'access AJAX API', 'add cases', 'access my cases and activities'];
+  $permissions['civi_outlook']['getcivicasestatus'] = ['access CiviCRM', 'access AJAX API', 'access my cases and activities'];
+  $permissions['civi_outlook']['getcivicasetypes'] = ['access CiviCRM', 'access AJAX API', 'access my cases and activities'];
+  $permissions['civi_outlook']['getcivicases'] = ['access CiviCRM', 'access AJAX API', 'access my cases and activities'];
+  $permissions['civi_outlook']['getgroupcontacts'] = [ 'access CiviCRM'];
+  $permissions['civi_outlook']['getvalidid'] = [ 'view my contact'];
 }
 
 
@@ -146,8 +146,8 @@ function outlookapi_civicrm_alterAPIPermissions($entity, $action, &$params, &$pe
  */
 function outlookapi_civicrm_navigationMenu(&$params){
   // Check that our item doesn't already exist
-  $outlookSettingURL = array('url' => 'civicrm/outlook/settings?reset=1');
-  $setting_item = array();
+  $outlookSettingURL = ['url' => 'civicrm/outlook/settings?reset=1'];
+  $setting_item = [];
   CRM_Core_BAO_Navigation::retrieve($outlookSettingURL, $setting_item);
   if ( ! empty($setting_item) ) {
     return;
@@ -164,8 +164,8 @@ function outlookapi_civicrm_navigationMenu(&$params){
       $parent_key = $key;
       foreach($value['child'] as $child_key => $child_value) {
         if ('System Settings' == $child_value['attributes']['name']) {
-          $params[$parent_key]['child'][$child_key]['child'][$navId] = array (
-            'attributes' => array (
+          $params[$parent_key]['child'][$child_key]['child'][$navId] = [
+            'attributes' => [
               'label' => ts('Outlook Settings'),
               'name' => 'Outlook_Settings',
               'url' => CRM_Utils_System::url('civicrm/outlook/settings', 'reset=1', TRUE),
@@ -175,8 +175,8 @@ function outlookapi_civicrm_navigationMenu(&$params){
               'parentID' => $child_key,
               'navID' => $navId,
               'active' => 1
-            )
-          );
+            ]
+          ];
         }
       }
     }
@@ -190,10 +190,10 @@ function outlookapi_civicrm_navigationMenu(&$params){
  */
 function outlookapi_civicrm_permission(&$permissions) {
   $prefix = ts('CiviOutlook API') . ': ';  // name of extension or module
-  $permissions['view APIkeys'] = array(
+  $permissions['view APIkeys'] = [
     $prefix . ts('view APIkeys'),         // label
     ts('View API keys of all contacts'), // description
-  );
+  ];
 }
 
 /**

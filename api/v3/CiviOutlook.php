@@ -22,9 +22,9 @@ function _civicrm_api3_civi_outlook_createactivity_spec(&$spec) {
  * @throws API_Exception
  */
 function civicrm_api3_civi_outlook_getdomain($params) {
-  $customDomainParams = array(
+  $customDomainParams = [
       'sequential' => 1,
-  );
+  ];
   if (isset($params['key']) && !empty($params['key'])) {
     $customDomainParams['key'] = $params['key'];
   }
@@ -33,7 +33,7 @@ function civicrm_api3_civi_outlook_getdomain($params) {
   }
   $result = outlook_civicrm_api3('Domain', 'get', $customDomainParams, 'CiviOutlook', 'getdomain', $params);
   if($result['is_error'] == 0) {
-    $finalResult = array('success' => 'Authenticated successfully');
+    $finalResult = ['success' => 'Authenticated successfully'];
     return $finalResult;
   }
 }
@@ -61,15 +61,15 @@ function _civicrm_api3_civi_outlook_getvalidid_spec(&$spec) {
  * @throws API_Exception
  */
 function civicrm_api3_civi_outlook_getvalidid($params) {
-  $result = array();
+  $result = [];
   //Check whether the contact exists in Civi
   if (CRM_Utils_Array::value('contact_id', $params)) {
     try {
-      $contact = civicrm_api3('Contact', 'get', array(
+      $contact = civicrm_api3('Contact', 'get', [
         'sequential' => 1,
         'contact_type' => "Individual",
         'id' => $params['contact_id'],
-      ));
+      ]);
 
       //if contact exists, add it to the results
       if (CRM_Utils_Array::value('id', $contact)) {
@@ -93,10 +93,10 @@ function civicrm_api3_civi_outlook_getvalidid($params) {
   //Check if activity_id exists in Civi
   if (CRM_Utils_Array::value('activity_id', $params)) {
     try {
-      $activity = civicrm_api3('Activity', 'get', array(
+      $activity = civicrm_api3('Activity', 'get', [
         'sequential' => 1,
         'id' => $params['activity_id'],
-      ));
+      ]);
 
       //if activity exists, add it to the results
       if (CRM_Utils_Array::value('id', $activity)) {
@@ -114,12 +114,12 @@ function civicrm_api3_civi_outlook_getvalidid($params) {
   if (CRM_Utils_Array::value('contact_id', $params) &&
       CRM_Utils_Array::value('activity_id', $params)) {
     try {
-      $activityContact = civicrm_api3('ActivityContact', 'get', array(
+      $activityContact = civicrm_api3('ActivityContact', 'get', [
         'sequential' => 1,
         'contact_id' => $params['contact_id'],
         'activity_id' => $params['activity_id'],
         'record_type_id' => "Activity Targets",
-      ));
+      ]);
 
       //if activity belongs to contact, set the isActivityRelatedToContact to true and add it to results
       if (CRM_Utils_Array::value('id', $activityContact['values'][0])) {
@@ -148,10 +148,10 @@ function civicrm_api3_civi_outlook_createactivity($params) {
   $activityOptions = CRM_Core_PseudoConstant::activityType(TRUE, TRUE, FALSE, 'label', TRUE);
   asort($activityOptions);
 
-  $customActivityParams = array(
+  $customActivityParams = [
   'sequential' => 1,
-  );
-  $paramGetEmail = $recipientEmail = $finalresults = array();
+  ];
+  $paramGetEmail = $recipientEmail = $finalresults = [];
 
   //Email is required here
   if (CRM_Utils_Array::value('email', $params)) {
@@ -163,7 +163,7 @@ function civicrm_api3_civi_outlook_createactivity($params) {
       }
       $paramGetEmail['email']= $recipientEmail;
 
-      $resultOutlookContact = array();
+      $resultOutlookContact = [];
       //Get the contact details - CiviCRM "Contact get" API matches on the primary email address by default.
       $resultOutlookContact = civicrm_api3('Contact', 'get', $paramGetEmail);
 
@@ -172,7 +172,7 @@ function civicrm_api3_civi_outlook_createactivity($params) {
         $resultOutlookContact = civicrm_api3('Email', 'get', $paramGetEmail);
       }
 
-      $filteredArray = array();
+      $filteredArray = [];
       foreach ($resultOutlookContact['values'] as $key => $details) {
         if (CRM_Utils_Array::value('contact_id', $details)) {
           $filteredArray[$key]['contact_id'] = $details['contact_id'];
@@ -215,13 +215,13 @@ function civicrm_api3_civi_outlook_createactivity($params) {
         if (array_key_exists('id', $resultOutlookContact) && CRM_Utils_Array::value('id', $resultOutlookContact) ){
           //If outlook has sent a target contact id then create activity with that id
           $customActivityParams['target_contact_id'] = $resultOutlookContact['values'][$resultOutlookContact['id']]['contact_id'];
-          $singleContactExists = array();
+          $singleContactExists = [];
           $singleContactExists['singleContactExists'] = $resultOutlookContact['values'][$resultOutlookContact['id']]['contact_id'];
           return $singleContactExists;
         }
         else {
           //Create new contact
-          $contact = array();
+          $contact = [];
           $contact['contact_type'] = "Individual";
           $contact['email'] =  $recipientEmail;
           if ($recipientName) {
@@ -239,7 +239,7 @@ function civicrm_api3_civi_outlook_createactivity($params) {
             }
           }
           $contactCreate = civicrm_api3('Contact', 'create', $contact );
-          $singleContactCreated = array();
+          $singleContactCreated = [];
           $singleContactCreated['singleContactCreated'] = $contactCreate['id'];
           return $singleContactCreated;
         }
@@ -288,7 +288,7 @@ function civicrm_api3_civi_outlook_createactivity($params) {
       unset($params['ot_target_contact_id']);
   }
   $catchAPIResult = civicrm_api3_create_success($finalresults, $params);
-  $apiResult = array();
+  $apiResult = [];
   $apiResult = $catchAPIResult['values'][0]['values'][0];
 
   //Handling this because XML Reader in outlook doesn't parse <0> as valid tag
@@ -313,12 +313,12 @@ function civicrm_api3_civi_outlook_insertauditlog($entity, $action, $request, $r
         return;
     }
     $insertQuery = "INSERT INTO `outlook_civicrm_audit` (`datetime`, `entity`, `action`, `request`, `response`) VALUES (now(), %1, %2, %3, %4)";
-    $insertParams = array(
-      1 => array($entity, 'String'),
-      2 => array($action, 'String'),
-      3 => array(serialize($request), 'String'),
-      4 => array(serialize($response), 'String'),
-    );
+    $insertParams = [
+      1 => [$entity, 'String'],
+      2 => [$action, 'String'],
+      3 => [serialize($request), 'String'],
+      4 => [serialize($response), 'String'],
+    ];
     try {
         CRM_Core_DAO::executeQuery($insertQuery, $insertParams);
     }
@@ -331,7 +331,7 @@ function civicrm_api3_civi_outlook_insertauditlog($entity, $action, $request, $r
  * Get all labels
  */
 function civicrm_api3_civi_outlook_getlables() {
-  $customLablesParams = array(
+  $customLablesParams = [
     'civi_results_url' => ts('CiviCRM Resource URL'),
     'api_key' => ts('Api Key'),
     'site_key' => ts('Site Key'),
@@ -339,7 +339,7 @@ function civicrm_api3_civi_outlook_getlables() {
       e.g http://www.example.com/sites/all/modules/civicrm'),
     'help_for_api_key' => ts('(Key provided by your Site Admin)'),
     'help_for_site_key' => ts('(Site Key available to you in civicrm.setting.php file)'),
-  );
+  ];
   return $customLablesParams;
 }
 
@@ -364,11 +364,11 @@ function civicrm_api3_civi_outlook_userdefault($params) {
 
   if (isset($source_contact_id) && !empty($source_contact_id)) {
     $baoQuery = "INSERT INTO `outlook_civicrm_user_defaults` (`date_created`,`source_contact_id`, `dupe_target_contact_id`, `email`) VALUES (now(), %1, %2, %3)";
-    $queryParams = array(
-      1 => array($source_contact_id, 'Integer'),
-      2 => array($params['dupe_target_contact_id'], 'Integer'),
-      3 => array($params['email'], 'String'),
-    );
+    $queryParams = [
+      1 => [$source_contact_id, 'Integer'],
+      2 => [$params['dupe_target_contact_id'], 'Integer'],
+      3 => [$params['email'], 'String'],
+    ];
     $dao = CRM_Core_DAO::executeQuery($baoQuery, $queryParams);
   }
   return civicrm_api3_create_success($dao, $params);
@@ -389,9 +389,9 @@ function civicrm_api3_civi_outlook_getuserdefaults($params) {
       AND email = '{$params['email']}' ORDER BY date_created desc limit 1";
 
   $dao = CRM_Core_DAO::executeQuery($selectQuery);
-  $values = array();
+  $values = [];
   while($dao->fetch()) {
-    $values[] = array('dupe_target_contact_id' => $dao->dupe_target_contact_id);
+    $values[] = ['dupe_target_contact_id' => $dao->dupe_target_contact_id];
   }
   return civicrm_api3_create_success($values, $params);
 }
@@ -420,13 +420,13 @@ function civicrm_api3_civi_outlook_processattachments($params) {
       * Check if this file extension is allowed
       * Check against values in "Outlook Safe File Extensions" custom field in Civi
       */
-      $allFileExtensions = array();
+      $allFileExtensions = [];
       //Get all the file extensions
       try {
-        $result = civicrm_api3('OptionValue', 'get', array(
+        $result = civicrm_api3('OptionValue', 'get', [
           'sequential' => 1,
           'option_group_id' => "ignore_file_extensions",
-        ));
+        ]);
         if (!empty($result)) {
           foreach ($result['values'] as $ext) {
             $allFileExtensions[$ext['value']] = $ext['name'];
@@ -438,10 +438,10 @@ function civicrm_api3_civi_outlook_processattachments($params) {
 
         if ($source_contact_id) {
           try {
-            $result = civicrm_api3('CustomValue', 'get', array(
+            $result = civicrm_api3('CustomValue', 'get', [
               'sequential' => 1,
               'entity_id' => $source_contact_id,
-            ));
+            ]);
             foreach ($result['values'][0]['latest'] as $key => $val) {
               if ($allFileExtensions[$val] == $fileExtension->getExtension()) {
                 return;
@@ -489,14 +489,14 @@ function civicrm_api3_civi_outlook_processattachments($params) {
  * Get list of Civi Cases
  */
 function civicrm_api3_civi_outlook_getcivicases($params) {
-  $customCiviParams = array(
+  $customCiviParams = [
   'sequential' => 1,
-  );
+  ];
   if (isset($params['contact_id']) && !empty($params['contact_id'])) {
     $customCiviParams['contact_id'] = $params['contact_id'];
   }
   $result = outlook_civicrm_api3('Case', 'get', $customCiviParams, 'CiviOutlook', 'getcivicases', $params);
-  $finalArray = array();
+  $finalArray = [];
 
   foreach($result as $key => $value) {
     foreach($value as $k => $v) {
@@ -519,7 +519,7 @@ function civicrm_api3_civi_outlook_getcivicases($params) {
  */
 function civicrm_api3_civi_outlook_getcivicasetypes($params) {
   $caseTypes = CRM_Case_PseudoConstant::caseType('title', TRUE);
-  $result = array();
+  $result = [];
   if (CRM_Utils_Array::value("case_type_name", $params)) {
     $result['id'] = array_search($params['case_type_name'], $caseTypes);
   }
@@ -534,7 +534,7 @@ function civicrm_api3_civi_outlook_getcivicasetypes($params) {
  */
 function civicrm_api3_civi_outlook_getcivicasestatus($params) {
   $caseStatuses = CRM_Case_PseudoConstant::caseStatus('label', TRUE);
-  $result = array();
+  $result = [];
   if (CRM_Utils_Array::value("case_status_name", $params)) {
     $result['id'] = array_search($params['case_status_name'], $caseStatuses);
   }
@@ -549,9 +549,9 @@ function civicrm_api3_civi_outlook_getcivicasestatus($params) {
  * Create new Civi Case
  */
 function civicrm_api3_civi_outlook_createnewcase($params) {
-  $customCiviParams = array(
+  $customCiviParams = [
   'sequential' => 1,
-  );
+  ];
   $caseTypes = CRM_Case_PseudoConstant::caseType('title', TRUE);
   $caseStatuses = CRM_Case_PseudoConstant::caseStatus('label', TRUE);
 
@@ -583,7 +583,7 @@ function civicrm_api3_civi_outlook_createnewcase($params) {
   }
 
   $result = outlook_civicrm_api3('Case', 'create', $customCiviParams, 'CiviOutlook', 'createnewcase', $params);
-  $finalArray = array();
+  $finalArray = [];
 
   foreach($result as $key => $value) {
     foreach($value as $k => $v) {
@@ -601,17 +601,17 @@ function _civicrm_api3_civi_outlook_getcaseactivitytype_spec(&$spec) {
 }
 
 function civicrm_api3_civi_outlook_getcaseactivitytype($params) {
-  $case = civicrm_api3('Case', 'getsingle', array(
+  $case = civicrm_api3('Case', 'getsingle', [
     'id' => $params['case_id'],
-  ));
+  ]);
 
-  $allowedActivities = civicrm_api3('CaseType', 'getsingle', array(
+  $allowedActivities = civicrm_api3('CaseType', 'getsingle', [
     'sequential'  => 1,
     'id'          => $case['case_type_id'],
     'return'      => 'definition',
-  ));
+  ]);
 
-  $result = array();
+  $result = [];
   foreach ($allowedActivities['definition']['activityTypes'] as $value) {
     $result[] = $value['name'];
   }
@@ -622,7 +622,7 @@ function civicrm_api3_civi_outlook_getcaseactivitytype($params) {
  * Get Contact Activity Types
  */
 function civicrm_api3_civi_outlook_getactivitytype($params) {
-  $result = array();
+  $result = [];
   $activityContact = CRM_Core_PseudoConstant::activityType(FALSE);
   if (!CRM_Utils_Array::value("Email", $activityContact)) {
     $activityContact[] = "Email";
@@ -636,7 +636,7 @@ function civicrm_api3_civi_outlook_getactivitytype($params) {
  */
 function civicrm_api3_civi_outlook_getdefaultactivitytype($params) {
   $activityOptions = CRM_Core_PseudoConstant::activityType(TRUE, TRUE, FALSE, 'label', TRUE);
-  $result = array();
+  $result = [];
   $activityType = CRM_Core_BAO_Setting::getItem(CRM_Outlookapi_Form_Setting::OUTLOOK_SETTING_GROUP,
       'activity_type', NULL, FALSE
     );
@@ -651,10 +651,10 @@ function civicrm_api3_civi_outlook_getdefaultactivitytype($params) {
  * Get groups and their contacts
  */
 function civicrm_api3_civi_outlook_getgroupcontacts($params) {
-  $groupData = $groupDetails = $result = $temp = array();
+  $groupData = $groupDetails = $result = $temp = [];
 
   //check if distlists are sent from outlook. If yes only these lists would be synced with CiviCRM groups
-  $outlookDistLists = array();
+  $outlookDistLists = [];
   if (CRM_Utils_Array::value("outlook_requested_groups", $params)) {
     $distLists = trim($params['outlook_requested_groups'], "::");
     $outlookDistLists = explode("::", $distLists);
@@ -729,14 +729,14 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
     // process further only if group is present
     if ($dao->group_id) {
       //get Outlook syncable group contacts
-      $contactValues = civicrm_api3('Contact', 'get', array(
+      $contactValues = civicrm_api3('Contact', 'get', [
         'sequential' => 1,
         'group'      => $dao->group_id,
         'status'     => "Added",
-        'options'    => array(
+        'options'    => [
           'limit'    => 0,
-        ),
-      ));
+        ],
+      ]);
 
       if (CRM_Utils_Array::value("values", $contactValues)) {
         $groupData[$dao->group_id] = $contactValues['values'];
@@ -754,13 +754,13 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
     foreach ($groupData as $groupID => $groupContactdetails) {
       foreach ($groupContactdetails as $key => $contactDetails) {
         //get the additional email address(s) for this contact. Here we get email address(s) that are not primary
-        $additionalEmails = array();
+        $additionalEmails = [];
         try {
-          $resultEmails = civicrm_api3('Email', 'get', array(
+          $resultEmails = civicrm_api3('Email', 'get', [
             'sequential' => 1,
             'contact_id' => $contactDetails['contact_id'],
             'is_primary' => 0,
-          ));
+          ]);
 
           if (!empty($resultEmails['values'])) {
             foreach ($resultEmails['values'] as $dontCare => $emailDetails) {
@@ -774,13 +774,13 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
         }
 
         //get additional phone number(s) for this contact. Here we get phone number(s) that are  primary and not primary
-        $additionalPhoneNumbers = array();
-        $multiplePhoneNumbers = array();
+        $additionalPhoneNumbers = [];
+        $multiplePhoneNumbers = [];
         try {
-          $resultPhoneNumbers = civicrm_api3('Phone', 'get', array(
+          $resultPhoneNumbers = civicrm_api3('Phone', 'get', [
             'sequential' => 1,
             'contact_id' => $contactDetails['contact_id'],
-          ));
+          ]);
 
           if (!empty($resultPhoneNumbers['values'])) {
             foreach ($resultPhoneNumbers['values'] as $dontCare => $phoneDetails) {
@@ -802,17 +802,17 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
         $assistantId = array_search(PHONE_TYPE_ASSISTANT, $phoneTypes) ? array_search(PHONE_TYPE_ASSISTANT, $phoneTypes) : '';
 
         //get additional address(s) for this contact. Here we get address(s) that are primary and not primary
-        $additionalAddresses = array();
+        $additionalAddresses = [];
         try {
-          $resultAddresses = civicrm_api3('Address', 'get', array(
+          $resultAddresses = civicrm_api3('Address', 'get', [
             'sequential' => 1,
             'contact_id' => $contactDetails['contact_id'],
-          ));
+          ]);
           if (!empty($resultAddresses['values'])) {
             foreach ($resultAddresses['values'] as $dontCare => $addressDetails) {
               $additionalAddresses[$addressDetails['location_type_id']]['street_address']    = $addressDetails['street_address'];
               //Civi supplemental address maps to Outlook street address and is added on next line
-              $supplementalAddress = array();
+              $supplementalAddress = [];
               if (CRM_Utils_Array::value('supplemental_address_1', $addressDetails)) {
                 $supplementalAddress[] = $addressDetails['supplemental_address_1'];
               }
@@ -835,23 +835,23 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
         }
 
         //get custom field(s)(if any) for this contact
-        $customData = array();
+        $customData = [];
         try {
-          $resultCustomData = civicrm_api3('CustomValue', 'get', array(
+          $resultCustomData = civicrm_api3('CustomValue', 'get', [
             'sequential' => 1,
             'entity_id'  => $contactDetails['contact_id'],
-          ));
+          ]);
           if (!empty($resultCustomData['values'])) {
             foreach ($resultCustomData['values'] as $dontCare => $customDataDetails) {
               //get custom field name by id
-              $resultCustomField = civicrm_api3('CustomField', 'get', array(
+              $resultCustomField = civicrm_api3('CustomField', 'get', [
                 'sequential' => 1,
                 'id'         => $customDataDetails['id'],
-              ));
+              ]);
               if (!empty($resultCustomField['values'][0])) {
                 $customData[$resultCustomField['values'][0]['name']] = $customDataDetails['latest'];
 
-                $multipleOptionValues = array();
+                $multipleOptionValues = [];
                 //if option group/value are used in the custom fields, get option_value label
                 if(CRM_Utils_Array::value('option_group_id', $resultCustomField['values'][0])) {
                   $multipleOptionValues[] = $customDataDetails['latest'];
@@ -861,14 +861,14 @@ function civicrm_api3_civi_outlook_getgroupcontacts($params) {
                     $multipleOptionValues = call_user_func_array('array_merge', $multipleOptionValues);
                   }
 
-                  $multipleValues = array();
+                  $multipleValues = [];
                   foreach ($multipleOptionValues as $optVal) {
                     if(CRM_Utils_Array::value('option_group_id', $resultCustomField['values'][0])) {
-                      $resultOptionValue = civicrm_api3('OptionValue', 'get', array(
+                      $resultOptionValue = civicrm_api3('OptionValue', 'get', [
                         'sequential'      => 1,
                         'option_group_id' => $resultCustomField['values'][0]['option_group_id'],
                         'value'           => $optVal,
-                      ));
+                      ]);
                       $multipleValues[] = $resultOptionValue['values'][0]['label'];
                     }
                   }
@@ -991,7 +991,7 @@ function civicrm_api3_civi_outlook_getadditionalfieldmapping($params) {
   WHERE 1";
 
   $dao = CRM_Core_DAO::executeQuery($queryMapping);
-  $result = array();
+  $result = [];
   while ($dao->fetch()) {
     $result[$dao->outlook_field] = $dao->civicrm_field;
   }

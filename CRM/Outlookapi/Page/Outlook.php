@@ -11,7 +11,7 @@ class CRM_Outlookapi_Page_Outlook extends CRM_Core_Page {
     $this->assign('currentTime', date('Y-m-d H:i:s'));
     $selectQuery = "SELECT  `datetime`,`action`, `entity`,`request`,`response` FROM `outlook_civicrm_audit`";
     $outlookaudit = CRM_Core_DAO::executeQuery($selectQuery);
-    $result = array();
+    $result = [];
 
     while ($outlookaudit->fetch()) {
       $result[$outlookaudit->datetime] = $outlookaudit->toArray();
